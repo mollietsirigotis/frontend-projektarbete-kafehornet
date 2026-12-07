@@ -339,6 +339,7 @@ footer {
   justify-content: space-between;
   align-items: center;
 }
+
 .menu-section article div p {
   color: #2B2118;
   font-weight: 400;
@@ -349,6 +350,10 @@ footer {
   padding: 2rem;
   border-radius: 20px;
   flex: 1;
+}
+
+.buttons.is-active {
+  background-color: green;
 }
 
 .info-section h3 {
@@ -391,7 +396,6 @@ footer {
   align-items: center;
   gap: 4px;
 }
-
 
 @media (min-width: 700px) {
   header,
