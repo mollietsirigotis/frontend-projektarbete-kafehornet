@@ -74,7 +74,6 @@ if (alltButton) {
     hideAll();
     lunchSection.classList.remove("hidden");
   })
-
 }
 
 

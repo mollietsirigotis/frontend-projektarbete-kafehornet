@@ -11,10 +11,10 @@ body {
   color: #2B2118;
 }
 
-img {
+/* img {
   width: 100%;
   display: block;
-}
+} */
 
 /* ---------- RUBRIKER ---------- */
 
@@ -63,11 +63,14 @@ header {
   max-width: 1100px;
   flex-wrap: wrap;
   margin: 0 auto;
-  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #E6DCCF;
+}
+
+header img.logo {
+  height: 120px;
 }
 
 header h1 a {
@@ -353,7 +356,13 @@ footer {
 }
 
 .buttons.is-active {
-  background-color: green;
+  background-color: #AF4E2A;
+}
+.buttons {
+  cursor: pointer;
+}
+.buttons:hover {
+  opacity: 90%;
 }
 
 .info-section h3 {
