@@ -23,6 +23,7 @@ if (alltButton) {
   alltButton.classList.add("is-active");
 
   function removeIsActive() {
+    alltButton.classList.remove("is-active");
     kaffeButton.classList.remove("is-active");
     bakatButton.classList.remove("is-active");
     lunchButton.classList.remove("is-active");
@@ -40,42 +41,34 @@ if (alltButton) {
   }
 
   alltButton.addEventListener("click", function () {
-
-    alltButton.classList.add("is-active");
     removeIsActive();
+    alltButton.classList.add("is-active");
     showAll();
-
-  })
+  });
 
   kaffeButton.addEventListener("click", function () {
     removeIsActive();
-    alltButton.classList.remove("is-active");
     kaffeButton.classList.add("is-active");
 
     hideAll();
     kaffeSection.classList.remove("hidden");
-
-  })
-
+  });
 
   bakatButton.addEventListener("click", function () {
     removeIsActive();
-    alltButton.classList.remove("is-active");
     bakatButton.classList.add("is-active");
 
     hideAll();
     bakatSection.classList.remove("hidden");
-  })
+  });
 
   lunchButton.addEventListener("click", function () {
-
     removeIsActive();
-    alltButton.classList.remove("is-active");
     lunchButton.classList.add("is-active");
 
     hideAll();
     lunchSection.classList.remove("hidden");
-  })
+  });
 }
 
 /* ---------- FORMULÄRVALIDERING ---------- */
@@ -93,7 +86,7 @@ if (form) {
 
   const timeInput = document.querySelector("#time");
   const timeError = document.querySelector("#time-error");
-  
+
   const numberInput = document.querySelector("#number");
   const numberError = document.querySelector("#number-error");
 
@@ -106,11 +99,7 @@ if (form) {
 
   const footer = document.querySelector("footer");
 
-
-
-
   form.addEventListener("submit", function (event) {
-
     event.preventDefault();
 
     let allOk = true;
@@ -151,19 +140,28 @@ if (form) {
     }
 
     if (allOk) {
-    bookingSection.classList.add("hidden");
-    infoSection.classList.add("hidden");
-    footer.classList.add("down");
-    
+      bookingSection.classList.add("hidden");
+      infoSection.classList.add("hidden");
+      footer.classList.add("down");
 
-    confirmation.classList.remove("hidden");
-    confirmationDiv.classList.remove("hidden");
+      confirmation.classList.remove("hidden");
+      confirmationDiv.classList.remove("hidden");
 
-    confirmation.textContent = "Tack " + nameInput.value.trim() + "! Vi har tagit emot din bokning för " + number + " personer den " + dateInput.value.trim() + " kl " + timeInput.value.trim() + "." + " Du får en bekräftelse på " + emailInput.value.trim() + ".";
-  } else {
-    confirmation.classList.add("hidden");
-  }
-  })
+      confirmation.textContent =
+        "Tack " +
+        nameInput.value.trim() +
+        "! Vi har tagit emot din bokning för " +
+        number +
+        " personer den " +
+        dateInput.value.trim() +
+        " kl " +
+        timeInput.value.trim() +
+        "." +
+        " Du får en bekräftelse på " +
+        emailInput.value.trim() +
+        ".";
+    } else {
+      confirmation.classList.add("hidden");
+    }
+  });
 }
-
-
