@@ -1,3 +1,4 @@
+/* ---------- HAMBURGARMENY ---------- */
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector("nav");
 
@@ -8,6 +9,7 @@ menuButton.addEventListener("click", function () {
   menuButton.setAttribute("aria-expanded", isOpen);
 });
 
+/* ---------- FILTRERING MENY ---------- */
 const alltButton = document.querySelector(".allt-button");
 const kaffeButton = document.querySelector(".kaffe-button");
 const bakatButton = document.querySelector(".bakat-button");
@@ -73,6 +75,94 @@ if (alltButton) {
 
     hideAll();
     lunchSection.classList.remove("hidden");
+  })
+}
+
+/* ---------- FORMULÄRVALIDERING ---------- */
+const form = document.querySelector("#booking-form");
+
+if (form) {
+  const nameInput = document.querySelector("#name");
+  const nameError = document.querySelector("#name-error");
+
+  const emailInput = document.querySelector("#email");
+  const emailError = document.querySelector("#email-error");
+
+  const dateInput = document.querySelector("#date");
+  const dateError = document.querySelector("#date-error");
+
+  const timeInput = document.querySelector("#time");
+  const timeError = document.querySelector("#time-error");
+  
+  const numberInput = document.querySelector("#number");
+  const numberError = document.querySelector("#number-error");
+
+  const confirmationDiv = document.querySelector(".confirmation-div");
+  const confirmation = document.querySelector("#confirmation");
+
+  const bookingSection = document.querySelector(".booking");
+
+  const infoSection = document.querySelector(".info-section");
+
+  const footer = document.querySelector("footer");
+
+
+
+
+  form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    let allOk = true;
+
+    if (nameInput.value.trim() === "") {
+      nameError.classList.remove("hidden");
+      allOk = false;
+    } else {
+      nameError.classList.add("hidden");
+    }
+
+    if (emailInput.value.includes("@")) {
+      emailError.classList.add("hidden");
+    } else {
+      emailError.classList.remove("hidden");
+      allOk = false;
+    }
+    if (dateInput.value.trim() === "") {
+      dateError.classList.remove("hidden");
+      allOk = false;
+    } else {
+      dateError.classList.add("hidden");
+    }
+    if (timeInput.value.trim() === "") {
+      timeError.classList.remove("hidden");
+      allOk = false;
+    } else {
+      timeError.classList.add("hidden");
+    }
+
+    const number = Number(numberInput.value);
+
+    if (number >= 1 && number <= 8) {
+      numberError.classList.add("hidden");
+    } else {
+      numberError.classList.remove("hidden");
+      allOk = false;
+    }
+
+    if (allOk) {
+    bookingSection.classList.add("hidden");
+    infoSection.classList.add("hidden");
+    footer.classList.add("down");
+    
+
+    confirmation.classList.remove("hidden");
+    confirmationDiv.classList.remove("hidden");
+
+    confirmation.textContent = "Tack " + nameInput.value.trim() + "! Vi har tagit emot din bokning för " + number + " personer den " + dateInput.value.trim() + " kl " + timeInput.value.trim() + "." + " Du får en bekräftelse på " + emailInput.value.trim() + ".";
+  } else {
+    confirmation.classList.add("hidden");
+  }
   })
 }
 

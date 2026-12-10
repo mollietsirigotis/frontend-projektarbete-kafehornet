@@ -8,66 +8,93 @@
   </head>
   <body>
     <header>
-        <a href="index.html"><img class="logo" src="images/kafe-hornet-logo.png" alt="Kafé Hörnets Logga"></a>
-        <button class="menu-button" aria-expanded="false">
-          Meny
-          <img class="hamburger-icon" src="images/hamburger-icon.png" alt="Meny ikon" >
-        </button>
-        <nav>
-          <a href="index.html" >Start</a>
-          <a href="menu.html">Meny</a>
-          <a href="booking.html" style="
-              text-decoration: underline;
-              text-decoration-color: #b5502b;
-              text-underline-offset: 5px;
-            ">Boka bord</a>
-        </nav>
+      <a href="index.html"
+        ><img
+          class="logo"
+          src="images/kafe-hornet-logo.png"
+          alt="Kafé Hörnets Logga"
+      /></a>
+      <button class="menu-button" aria-expanded="false">
+        Meny
+        <img
+          class="hamburger-icon"
+          src="images/hamburger-icon.png"
+          alt="Meny ikon"
+        />
+      </button>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="menu.html">Meny</a>
+        <a
+          href="booking.html"
+          style="
+            text-decoration: underline;
+            text-decoration-color: #b5502b;
+            text-underline-offset: 5px;
+          "
+          >Boka bord</a
+        >
+      </nav>
     </header>
     <main class="main-booking">
-      <section class="boka-bord">
+      <section class="booking">
         <h2>Boka bord</h2>
         <p>
           Fyll i formuläret så bekräftar vi via e-post inom en timme under
           öppettid.<br />
           Sällskap över 8 personer: ring oss.
         </p>
-        <form>
-          <p>
-            <label for="namn">Namn</label><br>
-            <input id="namn" type="text" required />
-          </p>
-          <p>
-            <label for="epost">E-post</label><br>
-            <input id="epost" type="email" required />
-          </p>
-          <label for="datum">Datum</label><br>
-          <input id="datum" type="date" required />
-          <p>
-            <label for="tid">Tid</label>
-            <select name="tid" id="tid">
+        <form id="booking-form" novalidate>
+          <div>
+            <label for="name">Namn</label><br />
+            <input id="name" type="text" required />
+            <p class="error-message hidden" id="name-error">
+              Fyll i ditt namn
+            </p>
+          </div>
+          <div>
+            <label for="email">E-post</label><br />
+            <input id="email" type="email" required />
+            <p class="error-message hidden" id="email-error">
+              Email-adressen måste innehålla @
+            </p>
+          </div>
+          <div>
+            <label for="date">Datum</label><br />
+            <input id="date" type="date" required />
+            <p class="error-message hidden" id="date-error">Välj ett datum</p>
+          </div>
+          <div>
+            <label for="time">Tid</label>
+            <select name="time" id="time">
               <option value="9">09:00</option>
               <option value="10">10:00</option>
               <option value="11">11:00</option>
               <option value="12">12:00</option>
-              <option value="12">13:00</option>
-              <option value="12">14:00</option>
-              <option value="12">15:00</option>
-              <option value="12">16:00</option>
+              <option value="13">13:00</option>
+              <option value="14">14:00</option>
+              <option value="15">15:00</option>
+              <option value="16">16:00</option>
             </select>
-          </p>
-          <p>
-            <label for="antal-personer">Antal personer</label><br>
-            <input id="antal-personer" type="number" min="1" required />
-          </p>
-          <p>
-            <label for="meddelande">Meddelande (frivilligt)</label><br>
-            <textarea name="meddelande" id="meddelande"></textarea>
-          </p>
-          <p>
-            <button>Skicka bokning</button>
-          </p>
+            <p class="error-message hidden" id="time-error">Välj en tid</p>
+          </div>
+          <div>
+            <label for="number">Antal personer</label><br />
+            <input id="number" type="number"/>
+            <p class="error-message hidden" id="number-error">Välj mellan 1-8 personer</p>
+          </div>
+          <div>
+            <label for="message">Meddelande (frivilligt)</label><br />
+            <textarea name="message" id="message"></textarea>
+          </div>
+          <div>
+            <button id="booking-button">Skicka bokning</button>
+          </div>
         </form>
       </section>
+      <div class="confirmation-div hidden">
+            <p id="confirmation"></p>
+      </div>
       <section class="info-section">
         <h3>Bra att veta</h3>
         <ul>
@@ -78,25 +105,30 @@
       </section>
     </main>
     <footer>
-      <div class="footer-inner">
-      <div>
-        <h2>Hitta hit</h2>
-        <p>
-          Hörngatan 12, 118 65 Stockholm.<br />
-          Två minuter från Mariatorgets tunnelbana.
-        </p>
-        <p>&#169; Kafé Hörnet 2026</p>
-      </div>
-      <div>
-        <h2>Öppettider</h2>
-        <p>Måndag-fredag 07:30-18:00</p>
-        <p>Lördag-söndag 09:00-17:00</p>
-      </div>
-      <div>
-        <h2>Kontakt</h2>
-        <p>hej@kafehornet.example</p>
-        <p>08-123 456 78</p>
-      </div>
+      <div class="footer-container">
+        <a href="index.html"
+          ><img
+            src="images/kafe-hornet-logo-footer.png"
+            alt="Kafé Hörnets logga"
+        /></a>
+        <div>
+          <h2>Hitta hit</h2>
+          <p>
+            Hörngatan 12, 118 65 Stockholm.<br />
+            Två minuter från Mariatorgets tunnelbana.
+          </p>
+          <p>&#169; Kafé Hörnet 2026</p>
+        </div>
+        <div>
+          <h2>Öppettider</h2>
+          <p>Måndag-fredag 07:30-18:00</p>
+          <p>Lördag-söndag 09:00-17:00</p>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <p>hej@kafehornet.example</p>
+          <p>08-123 456 78</p>
+        </div>
       </div>
     </footer>
     <script src="script.js"></script>
