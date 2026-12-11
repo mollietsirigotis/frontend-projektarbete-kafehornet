@@ -330,12 +330,14 @@ article p:last-child {
 
 .main-menu article p {
   padding-bottom: 30px;
+  white-space: nowrap;
 }
 
 .menu-section article div p {
   font-weight: 400;
   margin-bottom: 0px;
   color: #2B2118;
+  white-space: wrap;
 }
 
 .menu-section h3 {
